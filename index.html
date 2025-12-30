@@ -1,897 +1,971 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/x-icon" href="favicon.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>King Foot Massage</title>
-    <meta
-      name="description"
-      content="Experience ultimate relaxation at King Foot Massage, known for exceptional massages tailored to your needs. Clients love our serene environment, skilled therapists, and personalized care. Unwind and recharge with us."
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Matemasie&display=swap"
-      rel="stylesheet"
-    />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Massage 8 | Professional Massage Therapy in Urbandale, IA</title>
     <style>
-      /* Comfort Spa Stylesheet */
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary-color: #6B8E23; /* Olive Drab - Calming Green */
+            --secondary-color: #F5F5DC; /* Beige - Warmth */
+            --accent-color: #8B4513; /* Saddle Brown - Earthy */
+            --text-dark: #333333;
+            --text-light: #666666;
+            --white: #ffffff;
+            --shadow: 0 4px 15px rgba(0,0,0,0.1);
+            --transition-speed: 0.5s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: var(--secondary-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        /* --- LAYOUT UTILS --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .text-center { text-align: center; }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* --- NAVIGATION --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            transition: padding 0.3s;
+        }
 
-      /* Base Styles */
-      body {
-        font-family: 'Josefin Sans', sans-serif;
-        margin: 0;
-        padding: 0;
-        background-color: #f9f9f9;
-        color: #333;
-        line-height: 1.6;
-      }
-
-      h1, h2, h3, h4, h5, h6 {
-        font-weight: 600;
-        margin-bottom: 1rem;
-      }
-
-      section {
-        padding: 60px 20px;
-        text-align: center;
-      }
-
-      section h2 {
-        font-size: 2.5rem;
-        margin-bottom: 1.5rem;
-        color: #333;
-      }
-
-      section h4 {
-        font-size: 1.2rem;
-        color: #666;
-        margin-bottom: 2rem;
-      }
-
-      /* Navigation */
-      nav {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        padding: 1rem;
-        background-color: #6B73FF; /* Calming purple-blue background */
-        position: fixed;
-        top: 0;
-        width: 100%;
-        z-index: 1000;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-      }
-
-      /* Add margin to the top of the body to avoid content being hidden behind the fixed nav */
-      body {
-        margin-top: 70px; /* Adjust based on nav height */
-      }
-
-      nav img {
-        height: 50px;
-      }
-
-      nav ul {
-        list-style: none;
-        display: flex;
-        margin: 0;
-        padding: 0;
-      }
-
-      nav ul li {
-        margin-left: 20px;
-      }
-
-      nav ul li a {
-        color: white;
-        text-decoration: none;
-        font-size: 1.1rem;
-        transition: color 0.3s ease;
-      }
-
-      nav ul li a:hover {
-        color: #FFD700;
-      }
-
-      /* Home Section */
-      .home {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        background-size: cover;
-        background-position: center;
-        height: 100vh;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        color: white;
-        text-align: center;
-        margin-top: 70px;
-        position: relative;
-        overflow: hidden;
-      }
-
-      .home::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="white" opacity="0.1"><path d="M0,20 Q250,80 500,20 T1000,20 V100 H0 Z"/></svg>') repeat-x;
-        background-size: 1000px 100px;
-        animation: wave 10s linear infinite;
-      }
-
-      @keyframes wave {
-        0% { background-position-x: 0; }
-        100% { background-position-x: 1000px; }
-      }
-
-      .home-content {
-        background-color: rgba(255, 255, 255, 0.1);
-        backdrop-filter: blur(10px);
-        padding: 40px;
-        border-radius: 20px;
-        max-width: 800px;
-        margin-bottom: 30px;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-      }
-
-      .home h1 {
-        font-size: 3.5rem;
-        margin-bottom: 20px;
-        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-        color: #FFD700;
-        font-weight: 300;
-        letter-spacing: 2px;
-      }
-
-      .spa-tagline {
-        font-size: 1.3rem;
-        margin-bottom: 20px;
-        opacity: 0.9;
-        font-style: italic;
-      }
-
-      /* Gallery Section */
-      #gallery {
-        background: linear-gradient(135deg, #f0f4ff 0%, #e1ecff 100%);
-        padding: 60px 20px;
-      }
-
-      .gallery-container {
-        max-width: 1200px;
-        margin: 0 auto;
-      }
-
-      .gallery-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 25px;
-        margin: 40px 0;
-      }
-
-      .gallery-item {
-        position: relative;
-        overflow: hidden;
-        border-radius: 15px;
-        box-shadow: 0 8px 25px rgba(0,0,0,0.1);
-        transition: all 0.3s ease;
-        cursor: pointer;
-        background: white;
-        aspect-ratio: 4/3;
-      }
-
-      .gallery-item:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 15px 35px rgba(0,0,0,0.2);
-      }
-
-      .gallery-item img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 0.3s ease;
-      }
-
-      .gallery-item:hover img {
-        transform: scale(1.05);
-      }
-
-      .gallery-overlay {
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: linear-gradient(135deg, rgba(107, 115, 255, 0.8), rgba(118, 75, 162, 0.8));
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        opacity: 0;
-        transition: opacity 0.3s ease;
-      }
-
-      .gallery-item:hover .gallery-overlay {
-        opacity: 1;
-      }
-
-      .gallery-overlay-text {
-        color: white;
-        text-align: center;
-        padding: 20px;
-      }
-
-      .gallery-overlay h3 {
-        font-size: 1.5rem;
-        margin-bottom: 10px;
-        color: white;
-      }
-
-      .gallery-overlay p {
-        font-size: 1rem;
-        opacity: 0.9;
-      }
-
-      /* Modal for full-size image viewing */
-      .modal {
-        display: none;
-        position: fixed;
-        z-index: 2000;
-        left: 0;
-        top: 0;
-        width: 100%;
-        height: 100%;
-        background-color: rgba(0,0,0,0.9);
-        animation: fadeIn 0.3s ease;
-      }
-
-      .modal.active {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      @keyframes fadeIn {
-        from { opacity: 0; }
-        to { opacity: 1; }
-      }
-
-      .modal-content {
-        position: relative;
-        max-width: 90%;
-        max-height: 90%;
-        margin: auto;
-      }
-
-      .modal-content img {
-        width: 100%;
-        height: auto;
-        border-radius: 10px;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-      }
-
-      .close-modal {
-        position: absolute;
-        top: -40px;
-        right: 0;
-        color: white;
-        font-size: 35px;
-        font-weight: bold;
-        cursor: pointer;
-        background: none;
-        border: none;
-        transition: color 0.3s ease;
-      }
-
-      .close-modal:hover {
-        color: #6B73FF;
-      }
-
-      .gallery-nav {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        background: rgba(255,255,255,0.2);
-        backdrop-filter: blur(10px);
-        color: white;
-        border: none;
-        font-size: 24px;
-        padding: 15px 20px;
-        cursor: pointer;
-        border-radius: 50%;
-        transition: all 0.3s ease;
-      }
-
-      .gallery-nav:hover {
-        background: rgba(255,255,255,0.3);
-        transform: translateY(-50%) scale(1.1);
-      }
-
-      .prev-btn {
-        left: -60px;
-      }
-
-      .next-btn {
-        right: -60px;
-      }
-
-      /* Call and Book Online Section */
-      .contact-buttons {
-        display: flex;
-        gap: 20px;
-        justify-content: center;
-        flex-wrap: wrap;
-        margin-top: 20px;
-      }
-
-      .contact-card {
-        background: rgba(255, 255, 255, 0.95);
-        backdrop-filter: blur(10px);
-        color: #333;
-        padding: 30px;
-        border-radius: 15px;
-        box-shadow: 0 8px 25px rgba(0,0,0,0.2);
-        min-width: 300px;
-        transition: all 0.3s ease;
-        border: 1px solid rgba(255, 255, 255, 0.3);
-      }
-
-      .contact-card:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 12px 35px rgba(0,0,0,0.25);
-      }
-
-      .contact-card h3 {
-        color: #6B73FF;
-        font-size: 1.6rem;
-        margin-bottom: 15px;
-        font-weight: 500;
-      }
-
-      .phone-number {
-        font-size: 1.9rem;
-        font-weight: bold;
-        color: #764ba2;
-        text-decoration: none;
-        display: block;
-        margin: 15px 0;
-        transition: color 0.3s ease;
-      }
-
-      .phone-number:hover {
-        color: #667eea;
-      }
-
-      .contact-card p {
-        color: #666;
-        line-height: 1.5;
-      }
-
-      /* Booking Form */
-      .booking-form {
-        display: none;
-        background: rgba(255, 255, 255, 0.98);
-        backdrop-filter: blur(15px);
-        color: #333;
-        padding: 35px;
-        border-radius: 20px;
-        box-shadow: 0 15px 40px rgba(0,0,0,0.3);
-        max-width: 550px;
-        margin: 20px auto;
-        position: relative;
-        border: 1px solid rgba(255, 255, 255, 0.4);
-      }
-
-      .booking-form.active {
-        display: block;
-        animation: slideIn 0.3s ease-out;
-      }
-
-      @keyframes slideIn {
-        from { opacity: 0; transform: translateY(-20px); }
-        to { opacity: 1; transform: translateY(0); }
-      }
-
-      .booking-form h3 {
-        color: #6B73FF;
-        margin-bottom: 25px;
-        font-size: 2rem;
-        font-weight: 400;
-      }
-
-      .form-group {
-        margin-bottom: 20px;
-        text-align: left;
-      }
-
-      .form-group label {
-        display: block;
-        margin-bottom: 8px;
-        font-weight: 600;
-        color: #555;
-        font-size: 0.95rem;
-      }
-
-      .form-group input,
-      .form-group select,
-      .form-group textarea {
-        width: 100%;
-        padding: 15px;
-        border: 2px solid #e0e0e0;
-        border-radius: 10px;
-        font-size: 1rem;
-        font-family: inherit;
-        transition: all 0.3s ease;
-        box-sizing: border-box;
-        background: rgba(255, 255, 255, 0.8);
-      }
-
-      .form-group input:focus,
-      .form-group select:focus,
-      .form-group textarea:focus {
-        outline: none;
-        border-color: #6B73FF;
-        background: white;
-        box-shadow: 0 0 0 3px rgba(107, 115, 255, 0.1);
-      }
-
-      .form-row {
-        display: flex;
-        gap: 15px;
-      }
-
-      .form-row .form-group {
-        flex: 1;
-      }
-
-      .close-form {
-        position: absolute;
-        top: 15px;
-        right: 20px;
-        background: none;
-        border: none;
-        font-size: 28px;
-        cursor: pointer;
-        color: #999;
-        transition: color 0.3s ease;
-      }
-
-      .close-form:hover {
-        color: #333;
-        transform: scale(1.1);
-      }
-
-      /* Button Styles */
-      .book-button, .call-button {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
-        padding: 15px 30px;
-        border: none;
-        border-radius: 25px;
-        text-decoration: none;
-        display: inline-block;
-        font-size: 1.1rem;
-        font-weight: 600;
-        transition: all 0.3s ease;
-        margin: 10px;
-        cursor: pointer;
-        text-align: center;
-        box-shadow: 0 4px 15px rgba(107, 115, 255, 0.3);
-      }
-
-      .book-button:hover, .call-button:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 6px 20px rgba(107, 115, 255, 0.4);
-      }
-
-      .submit-btn {
-        background: linear-gradient(135deg, #6B73FF 0%, #764ba2 100%);
-        color: white;
-        padding: 18px 35px;
-        border: none;
-        border-radius: 25px;
-        font-size: 1.2rem;
-        font-weight: 600;
-        cursor: pointer;
-        width: 100%;
-        transition: all 0.3s ease;
-        margin-top: 15px;
-        box-shadow: 0 4px 15px rgba(107, 115, 255, 0.3);
-      }
-
-      .submit-btn:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(107, 115, 255, 0.4);
-      }
-
-      /* Services and Reviews Containers */
-      .services, .reviews-container {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 25px;
-        margin: 40px 0;
-      }
-
-      #services {
-        background: linear-gradient(135deg, #f5f7ff 0%, #e8f2ff 100%);
-      }
-
-      #specials {
-        background: linear-gradient(135deg, #fff5f5 0%, #ffe8e8 100%);
-      }
-
-      #specials .services {
-        background: transparent;
-      }
-
-      /* Service Box and Review Card */
-      .service-box, .review-card {
-        background: white;
-        margin: 10px;
-        padding: 30px;
-        border-radius: 15px;
-        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-        width: 320px;
-        transition: all 0.3s ease;
-        border: 1px solid rgba(107, 115, 255, 0.1);
-      }
-
-      .service-box:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-        border-color: rgba(107, 115, 255, 0.3);
-      }
-
-      .service-box h3, .review-card h3 {
-        color: #6B73FF;
-        font-size: 1.6rem;
-        margin-bottom: 15px;
-        font-weight: 500;
-      }
-
-      .service-box p, .review-card p {
-        color: #666;
-        line-height: 1.7;
-      }
-
-      /* Price Wrapper */
-      .service-box .price-wrapper {
-        margin-top: 20px;
-        background: linear-gradient(135deg, #f8f9ff 0%, #eef1ff 100%);
-        padding: 15px;
-        border-radius: 10px;
-        display: none;
-        min-height: 100px;
-        border-left: 4px solid #6B73FF;
-      }
-
-      .price-wrapper h4 {
-        margin: 5px 0;
-        color: #333;
-        font-size: 1.1rem;
-      }
-
-      /* Contact Section */
-      #contact {
-        background: linear-gradient(135deg, #e8f5e9 0%, #d4eddb 100%);
-      }
-
-      .appointment-card {
-        display: flex;
-        justify-content: center;
-        flex-wrap: wrap;
-        max-width: 1200px;
-        margin: 0 auto;
-      }
-
-      .appointment-map {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        background: white;
-        padding: 40px;
-        border-radius: 20px;
-        box-shadow: 0 8px 25px rgba(0,0,0,0.1);
-        border: 1px solid rgba(107, 115, 255, 0.1);
-      }
-
-      .appointment-info {
-        margin-top: 30px;
-        text-align: left;
-        width: 100%;
-      }
-
-      .appointment-info p {
-        margin: 15px 0;
-        font-size: 1.2rem;
-        color: #555;
-      }
-
-      .appointment-info a {
-        color: #6B73FF;
-        text-decoration: none;
-        transition: color 0.3s ease;
-        font-weight: 600;
-      }
-
-      .appointment-info a:hover {
-        color: #764ba2;
-        text-decoration: underline;
-      }
-
-      .appointment-map h3 {
-        margin-top: 25px;
-        color: #6B73FF;
-        font-size: 1.4rem;
-        font-weight: 500;
-      }
-
-      /* Footer */
-      footer {
-        background: linear-gradient(135deg, #333 0%, #555 100%);
-        color: white;
-        text-align: center;
-        padding: 30px 0;
-        margin-top: 50px;
-      }
-
-      /* Responsive Design */
-      @media (max-width: 768px) {
         nav {
-          flex-direction: column;
-          padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
         }
         
-        nav ul {
-          margin-top: 15px;
-        }
-        
-        .home h1 {
-          font-size: 2.5rem;
+        .logo span { color: var(--accent-color); margin-left: 5px; }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
         }
 
-        .contact-buttons {
-          flex-direction: column;
-          align-items: center;
+        .nav-links li a {
+            font-weight: 500;
+            position: relative;
+            cursor: pointer;
+            padding: 5px 0;
+            color: var(--text-dark);
         }
 
-        .contact-card {
-          min-width: auto;
-          width: 90%;
-          max-width: 400px;
+        .nav-links li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: width 0.3s;
         }
 
-        .form-row {
-          flex-direction: column;
-        }
-        
-        .service-box, .review-card {
-          width: 100%;
-          max-width: 400px;
+        .nav-links li a:hover::after,
+        .nav-links li a.active::after {
+            width: 100%;
         }
 
-        .gallery-grid {
-          grid-template-columns: 1fr;
-          gap: 20px;
+        .mobile-menu-btn {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
         }
 
-        .gallery-nav {
-          display: none;
-        }
-
-        .modal-content {
-          max-width: 95%;
-          max-height: 85%;
-        }
-      }
-
-      @media (max-width: 480px) {
+        /* --- SECTION SCROLL ANIMATION --- */
         section {
-          padding: 40px 15px;
-        }
-        
-        section h2 {
-          font-size: 2rem;
-        }
-        
-        .home-content {
-          padding: 25px;
-        }
-        
-        .home h1 {
-          font-size: 2rem;
-        }
-        
-        .book-button, .call-button {
-          padding: 12px 25px;
-          font-size: 1rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
         }
 
-        .phone-number {
-          font-size: 1.6rem;
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
 
-        .gallery-grid {
-          grid-template-columns: 1fr;
-          gap: 15px;
-          margin: 20px 0;
+        /* --- HOME (HERO) --- */
+        /* Home is always visible initially */
+        #home {
+            opacity: 1; 
+            transform: translateY(0);
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            overflow: hidden;
+            margin-top: 0; /* Override generic margin */
         }
-      }
+
+        .hero-slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0; 
+            left: 0;
+            width: 100%; 
+            height: 100%;
+            background: rgba(0,0,0,0.35); /* Darken images slightly for text readability */
+        }
+
+        .slide.active { opacity: 1; }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            padding: 20px;
+            animation: fadeInUp 1s ease-out;
+            margin-top: 60px; /* Offset for header */
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        /* --- SERVICES --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .service-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .service-info {
+            padding: 25px;
+        }
+
+        .service-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+
+        .service-desc {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            height: 60px; /* Fixed height for alignment */
+            overflow: hidden;
+        }
+
+        .price-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .price-table th, .price-table td {
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+            text-align: center;
+        }
+        
+        .price-table th { background-color: #f9f9f9; color: var(--text-dark); }
+        .price-header-cash { color: var(--primary-color); font-weight: bold; }
+        .cash-note { font-size: 0.8rem; color: var(--primary-color); font-weight: bold; margin-bottom: 15px; display: block; text-align: center;}
+
+        /* --- ABOUT US --- */
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+
+        .about-text { flex: 1; }
+        .about-img { flex: 1; border-radius: 15px; overflow: hidden; box-shadow: var(--shadow); }
+        .about-img img { width: 100%; height: auto; transition: transform 0.5s; }
+        .about-img:hover img { transform: scale(1.05); }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .therapist-card {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .therapist-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            background-color: #ddd;
+            background-size: cover;
+            background-position: center;
+            border: 3px solid var(--primary-color);
+        }
+
+        /* --- BOOKING --- */
+        .booking-section {
+            background-color: var(--white);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            padding: 40px;
+            text-align: center;
+        }
+
+        /* --- REVIEWS (Waterfall/Marquee) --- */
+        .reviews-container {
+            overflow: hidden;
+            padding: 40px 0;
+            background-color: #fff;
+        }
+
+        .marquee {
+            display: flex;
+            width: fit-content;
+            margin-bottom: 20px;
+        }
+
+        .marquee-row-1 { animation: scrollLeft 30s linear infinite; }
+        .marquee-row-2 { animation: scrollRight 35s linear infinite; }
+
+        .review-card {
+            width: 300px;
+            background: var(--secondary-color);
+            padding: 20px;
+            margin: 0 15px;
+            border-radius: 10px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .review-avatar {
+            width: 40px;
+            height: 40px;
+            background-color: var(--accent-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .stars { color: #FFD700; }
+
+        @keyframes scrollLeft {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes scrollRight {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+
+        /* --- FAQ --- */
+        .faq-item {
+            background: var(--white);
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #fff;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            padding: 0 20px;
+            background-color: #fafafa;
+            color: var(--text-light);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding: 20px;
+        }
+
+        .faq-icon { transition: transform 0.3s; }
+        .faq-item.active .faq-icon { transform: rotate(180deg); }
+
+        /* --- CONTACT --- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .info-item {
+            margin-bottom: 25px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .info-icon {
+            font-size: 20px;
+            color: var(--primary-color);
+            margin-right: 15px;
+            margin-top: 5px;
+        }
+
+        .map-container {
+            height: 100%;
+            min-height: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        iframe { width: 100%; height: 100%; border: 0; }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #222;
+            color: #fff;
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- MOBILE RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 4px 5px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.mobile-active { display: flex; }
+            .mobile-menu-btn { display: block; }
+            
+            .hero h1 { font-size: 2.5rem; }
+            .contact-grid { grid-template-columns: 1fr; flex-direction: column; }
+            .about-content { flex-direction: column; }
+        }
     </style>
-  </head>
+</head>
+<body>
 
-  <body>
-    <!-- Navbar -->
-    <nav>
-      <ul>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#gallery">Gallery</a></li>
-        <li><a href="#specials">Specials</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-
-    <!-- Home Section -->
-    <section id="home" class="home">
-      <div class="home-content">
-        <h1>King Foot Massage</h1>
-        <p class="spa-tagline">Your sanctuary of tranquility and rejuvenation</p>
-      </div>
-
-      <!-- Call and Book Online Cards -->
-      <div class="contact-buttons">
-        <!-- Call Card -->
-        <div class="contact-card">
-          <h3>📞 Call for Appointment</h3>
-          <a href="tel:+1-469-639-0889" class="phone-number">469-639-0889</a>
-          <p>Speak directly with our friendly staff to schedule your perfect massage experience within 30 minutes.</p>
+    <!-- Header / Navigation -->
+    <header id="header">
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    Massage <span>8</span>
+                </div>
+                <div class="mobile-menu-btn" onclick="toggleMenu()">☰</div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#booking">Booking</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
         </div>
+    </header>
 
-        <!-- Book Online Card -->
-        <div class="contact-card">
-          <h3>💻 Book Online</h3>
-          <button class="book-button" onclick="showBookingForm()">Schedule Now</button>
-          <p>Use our convenient online form and we'll confirm your appointment within 30 minutes.</p>
-        </div>
-      </div>
-
-      <!-- Booking Form (Initially Hidden) -->
-      <div id="bookingForm" class="booking-form">
-        <button class="close-form" onclick="hideBookingForm()">&times;</button>
-        <h3>Schedule Your Visit</h3>
-        <form onsubmit="submitBooking(event)">
-          <div class="form-row">
-            <div class="form-group">
-              <label for="firstName">First Name *</label>
-              <input type="text" id="firstName" name="firstName" required>
+    <main>
+        <!-- 1. HOME SECTION (HERO) -->
+        <section id="home">
+            <div class="hero-slider">
+                <!-- SLIDE 1: BODY MASSAGE (Relaxing, Back) -->
+                <div class="slide active" style="background-image: url('https://i.pinimg.com/736x/45/11/67/4511671fa0e2cff290c9fbf4a504e820.jpg');"></div>
+                <!-- SLIDE 2: COUPLES MASSAGE (Two beds/environment) -->
+                <div class="slide" style="background-image: url('https://i.pinimg.com/1200x/19/cd/15/19cd156a6600bd26c4cb736b9d8748f6.jpg');"></div>
+                <!-- SLIDE 3: FOUR HANDS (Hands close up) -->
+                <div class="slide" style="background-image: url('https://i.pinimg.com/736x/a6/b4/26/a6b4261509788cc843fafcac56d38c51.jpg');"></div>
+                <!-- SLIDE 4: PRENATAL (Gentle, Relaxing) -->
+                <div class="slide" style="background-image: url('https://i.pinimg.com/1200x/68/06/d3/6806d38034b8f9491fe37df921bb822f.jpg');"></div>
             </div>
-            <div class="form-group">
-              <label for="lastName">Last Name *</label>
-              <input type="text" id="lastName" name="lastName" required>
+            
+            <div class="hero-content">
+                <h1>Find Your Sanctuary</h1>
+                <p>Relieve stress, rejuvenate your body, and find peace at Massage 8.</p>
+                <a href="#booking" class="btn">Book Your Session Now</a>
             </div>
-          </div>
+        </section>
 
-          <div class="form-group">
-            <label for="phone">Phone Number *</label>
-            <input type="tel" id="phone" name="phone" required>
-          </div>
+        <!-- 2. SERVICES SECTION -->
+        <section id="services" class="section-padding">
+            <div class="container">
+                <h2 class="text-center" style="margin-bottom: 10px;">Our Services & Pricing</h2>
+                <span class="cash-note text-center">★ Pay Cash & Save! Special Discounts Available ★</span>
+                
+                <div class="services-grid">
+                    <!-- Body Massage -->
+                    <div class="service-card">
+                        <div class="service-img" style="background-image: url('https://i.pinimg.com/736x/45/11/67/4511671fa0e2cff290c9fbf4a504e820.jpg');"></div>
+                        <div class="service-info">
+                            <h3>Body Massage</h3>
+                            <p class="service-desc">Perfect for stress relief and chronic pain. Techniques tailored to your needs to promote relaxation.</p>
+                            <table class="price-table">
+                                <tr>
+                                    <th>Time</th>
+                                    <th class="price-header-cash">Cash</th>
+                                    <th>Card</th>
+                                </tr>
+                                <tr><td>30 Min</td><td>$50</td><td>$53</td></tr>
+                                <tr><td>60 Min</td><td>$80</td><td>$83</td></tr>
+                                <tr><td>90 Min</td><td>$120</td><td>$123</td></tr>
+                                <tr><td>120 Min</td><td>$160</td><td>$163</td></tr>
+                            </table>
+                        </div>
+                    </div>
 
-          <div class="form-group">
-            <label for="email">Email Address</label>
-            <input type="email" id="email" name="email">
-          </div>
+                    <!-- Couples Massage -->
+                    <div class="service-card">
+                        <div class="service-img" style="background-image: url('https://i.pinimg.com/1200x/19/cd/15/19cd156a6600bd26c4cb736b9d8748f6.jpg');"></div>
+                        <div class="service-info">
+                            <h3>Couples Massage</h3>
+                            <p class="service-desc">Share a relaxing experience with a loved one. Side-by-side massages in our private suite.</p>
+                            <table class="price-table">
+                                <tr>
+                                    <th>Time</th>
+                                    <th class="price-header-cash">Cash</th>
+                                    <th>Card</th>
+                                </tr>
+                                <tr><td>30 Min</td><td>$100</td><td>$103</td></tr>
+                                <tr><td>60 Min</td><td>$160</td><td>$163</td></tr>
+                                <tr><td>90 Min</td><td>$240</td><td>$243</td></tr>
+                                <tr><td>120 Min</td><td>$320</td><td>$323</td></tr>
+                            </table>
+                        </div>
+                    </div>
 
-          <div class="form-group">
-            <label for="people">Number of People *</label>
-            <select id="people" name="people" required>
-              <option value="">Select Number</option>
-              <option value="1">1 Person</option>
-              <option value="2">2 People</option>
-              <option value="3">3 People</option>
-              <option value="4">4 People</option>
-              <option value="5+">5+ People (Call for Group Booking)</option>
-            </select>
-          </div>
+                    <!-- Four Hands Massage -->
+                    <div class="service-card">
+                        <div class="service-img" style="background-image: url('https://i.pinimg.com/736x/a6/b4/26/a6b4261509788cc843fafcac56d38c51.jpg');"></div>
+                        <div class="service-info">
+                            <h3>Four Hands Massage</h3>
+                            <p class="service-desc">The ultimate indulgence. Two therapists work in synchronized harmony for deep relaxation.</p>
+                            <table class="price-table">
+                                <tr>
+                                    <th>Time</th>
+                                    <th class="price-header-cash">Cash</th>
+                                    <th>Card</th>
+                                </tr>
+                                <tr><td>30 Min</td><td>$100</td><td>$103</td></tr>
+                                <tr><td>60 Min</td><td>$160</td><td>$163</td></tr>
+                                <tr><td>90 Min</td><td>$240</td><td>$243</td></tr>
+                                <tr><td>120 Min</td><td>$320</td><td>$323</td></tr>
+                            </table>
+                        </div>
+                    </div>
 
-          <div class="form-row">
-            <div class="form-group">
-              <label for="date">Preferred Date *</label>
-              <input type="date" id="date" name="date" required>
+                    <!-- Prenatal Massage -->
+                    <div class="service-card">
+                        <div class="service-img" style="background-image: url('https://i.pinimg.com/1200x/68/06/d3/6806d38034b8f9491fe37df921bb822f.jpg');"></div>
+                        <div class="service-info">
+                            <h3>Prenatal Massage</h3>
+                            <p class="service-desc">Gentle therapy for expectant mothers to reduce swelling and ease back pain. (2nd Trimester+)</p>
+                            <table class="price-table">
+                                <tr>
+                                    <th>Time</th>
+                                    <th class="price-header-cash">Cash</th>
+                                    <th>Card</th>
+                                </tr>
+                                <tr><td>30 Min</td><td>$55</td><td>$58</td></tr>
+                                <tr><td>60 Min</td><td>$85</td><td>$88</td></tr>
+                                <tr><td>90 Min</td><td>$125</td><td>$128</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Ons Section -->
+                <div style="margin-top: 50px; text-align: center;">
+                    <h3>Enhance Your Experience</h3>
+                    <p style="color: #666; margin-bottom: 20px;">Ask your therapist about adding these to your session:</p>
+                    <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+                        <span style="background: #fff; padding: 10px 20px; border-radius: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">🔥 Hot Stone</span>
+                        <span style="background: #fff; padding: 10px 20px; border-radius: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">🪵 Essential Oils</span>
+                        <span style="background: #fff; padding: 10px 20px; border-radius: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">🔴 Cupping Therapy</span>
+                    </div>
+                </div>
             </div>
-            <div class="form-group">
-              <label for="time">Preferred Time *</label>
-              <input type="time" id="time" name="time" min="09:00" max="22:00" required>
+        </section>
+
+        <!-- 3. ABOUT US SECTION -->
+        <section id="about" class="section-padding">
+            <div class="container">
+                <h2 class="text-center" style="margin-bottom: 40px;">About Massage 8</h2>
+                
+                <div class="about-content">
+                    <div class="about-img">
+                        <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Massage Room Interior">
+                    </div>
+                    <div class="about-text">
+                        <h3>Your Peaceful Escape in Urbandale</h3>
+                        <p style="margin-bottom: 15px;">At Massage 8, we believe that relaxation is not a luxury, but a necessity for a healthy life. Our facility is designed to be a quiet sanctuary away from the hustle of the city. </p>
+                        <p>We maintain the highest standards of hygiene and privacy. Every room is sound-insulated and equipped with comfortable, heated beds to ensure your absolute comfort.</p>
+                        <ul style="margin-top: 20px;">
+                            <li>✅ Certified Professional Therapists</li>
+                            <li>✅ Clean & Sanitized Private Rooms</li>
+                            <li>✅ Aromatherapy Ambience</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3 class="text-center" style="margin: 40px 0 20px;">Meet Our Therapists</h3>
+                <div class="team-grid">
+                    <div class="therapist-card">
+                        <div class="therapist-photo" style="background-image: url('https://randomuser.me/api/portraits/women/44.jpg');"></div>
+                        <h4>Lisa Chen</h4>
+                        <p style="font-size: 0.9rem; color: #666;">Senior Therapist</p>
+                        <p style="font-size: 0.85rem; margin-top: 10px;">Specializes in Deep Tissue and solving chronic back pain. 10+ years experience.</p>
+                    </div>
+                    <div class="therapist-card">
+                        <div class="therapist-photo" style="background-image: url('https://randomuser.me/api/portraits/women/68.jpg');"></div>
+                        <h4>Emma Wang</h4>
+                        <p style="font-size: 0.9rem; color: #666;">Relaxation Specialist</p>
+                        <p style="font-size: 0.85rem; margin-top: 10px;">Expert in Swedish massage and Aromatherapy. Known for her gentle touch.</p>
+                    </div>
+                    <div class="therapist-card">
+                        <div class="therapist-photo" style="background-image: url('https://randomuser.me/api/portraits/women/90.jpg');"></div>
+                        <h4>Anna Li</h4>
+                        <p style="font-size: 0.9rem; color: #666;">Reflexologist</p>
+                        <p style="font-size: 0.85rem; margin-top: 10px;">Master of foot reflexology and pressure point therapy. Great for circulation.</p>
+                    </div>
+                </div>
             </div>
-          </div>
+        </section>
 
-          <div class="form-group">
-            <label for="service">Preferred Service</label>
-            <select id="service" name="service">
-              <option value="">Select a Service</option>
-              <option value="Full Body Massage (Swedish/Deep Tissue) - 30min">Full Body Massage (30min) - $50 Cash/$55 Card</option>
-              <option value="Full Body Massage (Swedish/Deep Tissue) - 60min">Full Body Massage (60min) - $70 Cash/$75 Card</option>
-              <option value="Full Body Massage (Swedish/Deep Tissue) - 90min">Full Body Massage (90min) - $100 Cash/$105 Card</option>
-              <option value="Combo Special (Body+Foot) - 60min">Combo Special (Body+Foot) 60min - $70 Cash/$75 Card</option>
-              <option value="Combo Special (Body+Foot) - 90min">Combo Special (Body+Foot) 90min - $100 Cash/$105 Card</option>
-              <option value="Foot Massage (cloth on) - 30min">Foot Massage (30min) - $35 Cash/$40 Card</option>
-              <option value="Foot Massage (Head+Arm+Foot+Back) - 60min">Foot Massage (Head+Arm+Foot+Back) 60min - $60 Cash/$65 Card</option>
-              <option value="Foot Massage (Head+Arm+Foot+Back) - 90min">Foot Massage (Head+Arm+Foot+Back) 90min - $90 Cash/$95 Card</option>
-              <option value="Chair Massage - 15min">Chair Massage (15min) - $20</option>
-              <option value="Chair Massage - 20min">Chair Massage (20min) - $30</option>
-              <option value="Chair Massage - 30min">Chair Massage (30min) - $40</option>
-            </select>
-          </div>
+        <!-- 4. BOOKING SECTION -->
+        <section id="booking" class="section-padding" style="background-color: #fcfcf9;">
+            <div class="container">
+                <h2 class="text-center" style="margin-bottom: 20px;">Book Your Appointment</h2>
+                <p class="text-center" style="margin-bottom: 40px; color: #666;">Ready to relax? Click the button below to schedule your visit instantly.</p>
+                
+                <div class="booking-section">
+                    <!-- Setmore Integration Code -->
+                    <div style="text-align: center; padding: 20px;">
+                        <script id='setmore_script' type='text/javascript' src='https://assets.setmore.com/integration/static/setmoreIframeLive.js'></script>
+                        <a style='float:none; display: inline-block;' id='Setmore_button_iframe' href='https://massage8ju64.setmore.com'>
+                            <img border='none' src='https://assets.setmore.com/setmore/images/2.0/Settings/book-now-black.svg' alt='Click here to book the appointment using setmore' />
+                        </a>
+                    </div>
+                    <!-- End Setmore Code -->
+                </div>
+            </div>
+        </section>
 
-          <div class="form-group">
-            <label for="addons">Add-ons (Optional)</label>
-            <select id="addons" name="addons" multiple>
-              <option value="Hot Stone (+$10)">Hot Stone (+$10)</option>
-              <option value="Essential Oil (+$10)">Essential Oil (+$10)</option>
-              <option value="CBD Oil/Cream (+$10)">CBD Oil/Cream (+$10)</option>
-            </select>
-            <small style="color: #666;">Hold Ctrl (PC) or Cmd (Mac) to select multiple options</small>
-          </div>
+        <!-- 5. REVIEWS SECTION -->
+        <section id="reviews" class="section-padding">
+            <div class="container">
+                <h2 class="text-center" style="margin-bottom: 40px;">What Our Clients Say</h2>
+                
+                <div class="reviews-container">
+                    <!-- Row 1: Left moving -->
+                    <div class="marquee marquee-row-1">
+                        <div class="review-card">
+                            <div class="review-header">
+                                <div class="review-avatar">JD</div>
+                                <div><strong>John D.</strong><br><span class="stars">★★★★★</span></div>
+                            </div>
+                            <p>"Best massage in Urbandale! The deep tissue really helped my lower back pain."</p>
+                        </div>
+                        <div class="review-card">
+                            <div class="review-header">
+                                <div class="review-avatar">SM</div>
+                                <div><strong>Sarah M.</strong><br><span class="stars">★★★★★</span></div>
+                            </div>
+                            <p>"Very clean and professional. I loved the couples massage with my husband."</p>
+                        </div>
+                        <div class="review-card">
+                            <div class="review-header">
+                                <div class="review-avatar">MK</div>
+                                <div><strong>Mike K.</strong><br><span class="stars">★★★★★</span></div>
+                            </div>
+                            <p>"Great prices for cash payments. Definitely worth every penny."</p>
+                        </div>
+                        <div class="review-card">
+                            <div class="review-header">
+                                <div class="review-avatar">AL</div>
+                                <div><strong>Amy L.</strong><br><span class="stars">★★★★★</span></div>
+                            </div>
+                            <p>"Lisa is amazing! She found all my knots. Will return soon."</p>
+                        </div>
+                         <!-- Duplicates for loop -->
+                         <div class="review-card"><div class="review-header"><div class="review-avatar">JD</div><div><strong>John D.</strong><br><span class="stars">★★★★★</span></div></div><p>"Best massage in Urbandale! The deep tissue really helped my lower back pain."</p></div>
+                         <div class="review-card"><div class="review-header"><div class="review-avatar">SM</div><div><strong>Sarah M.</strong><br><span class="stars">★★★★★</span></div></div><p>"Very clean and professional. I loved the couples massage with my husband."</p></div>
+                    </div>
 
-          <div class="form-group">
-            <label for="notes">Special Requests</label>
-            <textarea id="notes" name="notes" rows="3" placeholder="Any preferences, health considerations, or special requests..."></textarea>
-          </div>
+                    <!-- Row 2: Right moving -->
+                    <div class="marquee marquee-row-2">
+                        <div class="review-card">
+                            <div class="review-header">
+                                <div class="review-avatar">RB</div>
+                                <div><strong>Robert B.</strong><br><span class="stars">★★★★★</span></div>
+                            </div>
+                            <p>"Easy to book online. The environment is super relaxing."</p>
+                        </div>
+                        <div class="review-card">
+                            <div class="review-header">
+                                <div class="review-avatar">JL</div>
+                                <div><strong>Jenny L.</strong><br><span class="stars">★★★★☆</span></div>
+                            </div>
+                            <p>"Tried the 4-hands massage. It was an incredible experience!"</p>
+                        </div>
+                        <div class="review-card">
+                            <div class="review-header">
+                                <div class="review-avatar">GP</div>
+                                <div><strong>Greg P.</strong><br><span class="stars">★★★★★</span></div>
+                            </div>
+                            <p>"Convenient location on 86th St. Parking is easy."</p>
+                        </div>
+                        <div class="review-card">
+                            <div class="review-header">
+                                <div class="review-avatar">TC</div>
+                                <div><strong>Tina C.</strong><br><span class="stars">★★★★★</span></div>
+                            </div>
+                            <p>"Highly recommend the 90-minute session. Pure bliss."</p>
+                        </div>
+                         <!-- Duplicates for loop -->
+                         <div class="review-card"><div class="review-header"><div class="review-avatar">RB</div><div><strong>Robert B.</strong><br><span class="stars">★★★★★</span></div></div><p>"Easy to book online. The environment is super relaxing."</p></div>
+                         <div class="review-card"><div class="review-header"><div class="review-avatar">JL</div><div><strong>Jenny L.</strong><br><span class="stars">★★★★☆</span></div></div><p>"Tried the 4-hands massage. It was an incredible experience!"</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-          <button type="submit" class="submit-btn">Request Appointment</button>
-          <p style="font-size: 0.9rem; color: #777; margin-top: 15px; text-align: center;">
-            We'll contact you within 30 minutes to confirm your appointment details.
-          </p>
-        </form>
-      </div>
-    </section>
+        <!-- 6. FAQ SECTION -->
+        <section id="faq" class="section-padding">
+            <div class="container">
+                <h2 class="text-center" style="margin-bottom: 40px;">Frequently Asked Questions</h2>
+                <div style="max-width: 800px; margin: 0 auto;">
+                    
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            How early should I arrive?
+                            <span class="faq-icon">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            Please arrive 10-15 minutes before your scheduled appointment time. This allows you time to check in, use the restroom, and fill out any necessary client intake forms without cutting into your massage time.
+                        </div>
+                    </div>
 
-    <!-- Services Section -->
-    <section id="services">
-      <h2>Our Massage Services</h2>
-      <h4>Hover or tap for detailed pricing information</h4>
-      <div class="services">
-        <div class="service-box">
-          <h3>Full Body Massage</h3>
-          <p>
-            Choose between Swedish relaxation or Deep Tissue therapy massage to target your specific needs and preferences.
-          </p>
-          <div class="price-wrapper">
-            <h4>30 min: $50 Cash / $55 Card</h4>
-            <h4>60 min: $70 Cash / $75 Card</h4>
-            <h4>90 min: $100 Cash / $105 Card</h4>
-          </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            Can I get a massage if I have an injury?
+                            <span class="faq-icon">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            Yes, but please inform us when booking and tell your therapist before the session starts. We can adjust techniques to avoid injuring the area further or focus on healing depending on the type of injury.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            What is your cancellation policy?
+                            <span class="faq-icon">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            We ask for at least 24 hours notice for cancellations. Cancellations made less than 24 hours in advance may be subject to a cancellation fee.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            Is parking available?
+                            <span class="faq-icon">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            Yes! We have ample free parking right in front of our shop at 3731 86th St. It is very convenient.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            Do you accept credit cards?
+                            <span class="faq-icon">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            Yes, we accept all major credit cards. However, we offer a special discount for Cash payments. See our Pricing page for details.
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. CONTACT SECTION -->
+        <section id="contact" class="section-padding">
+            <div class="container">
+                <h2 class="text-center" style="margin-bottom: 40px;">Contact & Location</h2>
+                
+                <div class="contact-grid">
+                    <div>
+                        <h3>Massage 8</h3>
+                        <p style="margin-bottom: 30px; color: #666;">We are conveniently located in Urbandale. Walk-ins welcome, appointments preferred.</p>
+                        
+                        <div class="info-item">
+                            <div class="info-icon">📍</div>
+                            <div>
+                                <strong>Address:</strong><br>
+                                3731 86th St.<br>
+                                Urbandale, IA 50322
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon">📞</div>
+                            <div>
+                                <strong>Phone:</strong><br>
+                                <a href="tel:5153368113">515-336-8113</a>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon">🕒</div>
+                            <div>
+                                <strong>Operating Hours:</strong><br>
+                                Open 7 Days a Week<br>
+                                9:30 AM - 9:00 PM
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="map-container">
+                        <iframe 
+                            src="https://www.google.com/maps?q=3731+86th+St,+Urbandale,+IA+50322&output=embed" 
+                            allowfullscreen="" 
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Massage 8. All Rights Reserved.</p>
+            <p style="font-size: 0.8rem; color: #888; margin-top: 10px;">Designed for relaxation.</p>
         </div>
+    </footer>
 
-        <div class="service-box">
-          <h3>Combo Special (Body + Foot)</h3>
-          <p>
-            Get the best of both worlds with our combination massage that includes both body and foot massage for complete relaxation.
-          </p>
-          <div class="price-wrapper">
-            <h4>60 min: $70 Cash / $75 Card</h4>
-            <h4>90 min: $100 Cash / $105 Card</h4>
-          </div>
-        </div>
+    <script>
+        // --- MOBILE MENU TOGGLE ---
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('mobile-active');
+        }
 
-        <div class="service-box">
-          <h3>Foot Massage</h3>
-          <p>
-            Our signature foot massage with cloth on, or comprehensive treatment including Head, Arm, Foot and Back massage.
-          </p>
-          <div class="price-wrapper">
-            <h4>30 min (cloth on): $35 Cash / $40 Card</h4>
-            <h4>60 min (Head+Arm+Foot+Back): $60 Cash / $65 Card</h4>
-            <h4>90 min (Head+Arm+Foot+Back): $90 Cash / $95 Card</h4>
-          </div>
-        </div>
+        // --- HERO SLIDER LOGIC ---
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
 
-        <div class="service-box">
-          <h3>Chair Massage</h3>
-          <p>
-            Quick and convenient chair massage perfect for targeting neck, shoulders, and back tension during your busy day.
-          </p>
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+
+        setInterval(nextSlide, 5000); // Change image every 5 seconds
+
+        // --- FAQ ACCORDION LOGIC ---
+        function toggleFaq(element) {
+            const parent = element.parentElement;
+            const isActive = parent.classList.contains('active');
+            
+            // Close all others
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // Toggle clicked one
+            if (!isActive) {
+                parent.classList.add('active');
+            }
+        }
+
+        // --- SCROLL ANIMATION (FADE IN) ---
+        // IntersectionObserver to fade in sections as they scroll into view
+        const observerOptions = {
+            threshold: 0.1 // Trigger when 10% of the section is visible
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // --- ACTIVE LINK HIGHLIGHTER (ScrollSpy) ---
+        // Highlight nav link based on current scroll position
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            let current = '';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
